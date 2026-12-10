@@ -1,11 +1,5 @@
 // Updates every commission CTA block on the page to match the current
 // open/closed status set in js/commission-status.js.
-//
-// Looks for any element marked [data-commission-cta], and swaps its
-// heading (h2) and lead paragraph (.lead) between the two pre-written
-// states below. Both states still point at the same button, since
-// "view commission info" is true either way, only the framing above it
-// changes.
 
 (function () {
   var ctas = document.querySelectorAll('[data-commission-cta]');

@@ -1,14 +1,6 @@
 // ============================================================
 //  LORE LOADER
 // ============================================================
-// Loads every file listed in window.LORE_MANIFEST, in order,
-// waiting for each one before requesting the next. Once every
-// file has been added (each pushes its entries onto the shared
-// window.LORE_ENTRIES array), it hands control to LoreRenderer.
-//
-// Sequential loading keeps window.LORE_ENTRIES in exactly the
-// order the manifest defines, since that order is what the
-// sidebar and Previous / Next rely on.
 
 (function () {
   var manifest = window.LORE_MANIFEST || [];

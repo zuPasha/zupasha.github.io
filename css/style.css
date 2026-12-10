@@ -299,7 +299,7 @@ p { margin: 0 0 1em; color: var(--ink); }
   }
 }
 
-/* ========== BOOKS PAGE – HERO BACKGROUND ========== */
+/* ========== BOOKS PAGE - HERO BACKGROUND ========== */
 .page-books .hero::before {
   content: '';
   position: absolute;
@@ -544,7 +544,7 @@ section + section { border-top: 1px solid var(--line); }
   background: var(--bg-raised-2);
 }
 
-/* featured gallery – top crop for character images */
+/* featured gallery - top crop for character images */
 .gallery-item img.thumb-top {
   object-position: top;
 }
@@ -639,7 +639,7 @@ section + section { border-top: 1px solid var(--line); }
   background: var(--bg-raised-2);
 }
 
-/* thumbnails for character categories – show the top (head) */
+/* thumbnails for character categories - show the top (head) */
 .folder-image-item img.thumb-top {
   object-position: top;
 }
@@ -691,7 +691,7 @@ section + section { border-top: 1px solid var(--line); }
   cursor: grabbing;
 }
 
-/* Image – top-left origin, sized by intrinsic dimensions */
+/* Image - top-left origin, sized by intrinsic dimensions */
 .lightbox-img-wrap img {
   position: absolute;
   top: 0;
@@ -811,7 +811,7 @@ section + section { border-top: 1px solid var(--line); }
   background: var(--vanta-dim);
 }
 
-/* ========== SCROLL BUTTONS (floating) – repositioned ========== */
+/* ========== SCROLL BUTTONS (floating) - repositioned ========== */
 .scroll-btn {
   position: fixed;
   width: 44px;
@@ -836,14 +836,14 @@ section + section { border-top: 1px solid var(--line); }
   background: var(--vanta-dim);
 }
 
-/* Top button – high up on the right */
+/* Top button - high up on the right */
 #scroll-top {
   top: 7rem;
   bottom: auto;
   right: 1.5rem;
 }
 
-/* Bottom button – down on the left (avoids FAB) */
+/* Bottom button - down on the left (avoids FAB) */
 #scroll-bottom {
   right: 1.5rem;
   bottom: 1.5rem;
@@ -1363,7 +1363,7 @@ section + section { border-top: 1px solid var(--line); }
   margin-top: 0;
 }
 
-/* Home page – featured book strip (Echoes of The Anechoic). Reuses
+/* Home page - featured book strip (Echoes of The Anechoic). Reuses
    .book-cover's portrait framing, but narrower than the landscape
    Soul Snatcher image above it so it doesn't tower over the text. */
 #featured-book .featured-image {
@@ -1385,21 +1385,21 @@ section + section { border-top: 1px solid var(--line); }
   gap: var(--gap);
 }
 
-/* Game page character scroll – mobile only */
+/* Game page character scroll - mobile only */
 .character-scroll {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--gap);
 }
 
-/* Contact page grid – stack on mobile */
+/* Contact page grid - stack on mobile */
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
 }
 
-/* Portfolio folder grid – becomes horizontal scroll on mobile */
+/* Portfolio folder grid - becomes horizontal scroll on mobile */
 .folder-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -1581,7 +1581,7 @@ section + section { border-top: 1px solid var(--line); }
   }
 }
 
-/* ========== PORTFOLIO – 2‑column grid on mobile ========== */
+/* ========== PORTFOLIO - 2‑column grid on mobile ========== */
 @media (max-width: 760px) {
   .folder-image-grid {
     grid-template-columns: 1fr 1fr;
@@ -1732,7 +1732,7 @@ section + section { border-top: 1px solid var(--line); }
   }
 }
 
-/* ========== SERVICES GRID – 3 columns, 4th card full width on desktop ========== */
+/* ========== SERVICES GRID - 3 columns, 4th card full width on desktop ========== */
 @media (min-width: 1024px) {
   #commission-types .grid {
     grid-template-columns: repeat(3, 1fr);

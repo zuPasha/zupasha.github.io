@@ -28,8 +28,6 @@
     setActiveNavLink();
     wireUpNavToggle();
     setFooterYear();
-    // In case other scripts want to wait for the header/footer to
-    // actually exist before touching them.
     document.dispatchEvent(new CustomEvent('partials:loaded'));
   }
 

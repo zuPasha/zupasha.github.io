@@ -163,7 +163,7 @@ COLOR_TAG_RE = re.compile(r"\{\{(\w+)\}\}([\s\S]*?)\{\{/\1\}\}")
 EXPUNGE_RE = re.compile(r"~~~([\s\S]*?)~~")
 
 # ============================================================
-#  VANTA PSY COLOURS
+#  VANTAPSY COLOURS
 # ============================================================
 
 class VantaColours:

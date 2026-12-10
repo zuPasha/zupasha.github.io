@@ -1,6 +1,6 @@
 
 // ============================================================
-//  IMAGE DATA – Screenshots for game.html
+//  IMAGE DATA - Screenshots for game.html
 // ============================================================
 const IMAGE_DATA = {
   screenshots: [
@@ -76,7 +76,7 @@ const IMAGE_DATA = {
 };
 
 // ============================================================
-//  PORTFOLIO DATA – for portfolio.html
+//  PORTFOLIO DATA - for portfolio.html
 // ============================================================
 const PORTFOLIO_DATA = {
   featured: [

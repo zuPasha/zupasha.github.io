@@ -1,18 +1,4 @@
 // Mailto fallback for every mailto: link on the site.
-//
-// If clicking a mailto: link doesn't actually open a mail app (no
-// default mail client configured, which happens on some browsers and
-// locked-down work machines), this copies the email address to the
-// clipboard instead and shows a small toast confirming it, so the
-// click visibly does something either way.
-//
-// Detection is a heuristic, not a guarantee: opening an external mail
-// app blurs the browser window, so if that doesn't happen within
-// about a second, this assumes nothing opened. It can occasionally
-// guess wrong (a slow mail client, or a "open this in Mail?" prompt
-// the visitor is still looking at), but it fails toward showing the
-// copied address rather than silently doing nothing, which is the
-// safer direction to be wrong in.
 
 (function () {
   function copyText(text) {
@@ -63,14 +49,8 @@
 
     var email = link.getAttribute('href').replace('mailto:', '').split('?')[0];
 
-    // Copy immediately, inside the click handler itself, since some
-    // browsers only allow clipboard writes during a direct user
-    // gesture and will silently refuse one that happens later inside
-    // a setTimeout callback.
+
     copyText(email).catch(function () {
-      // Clipboard write failed outright (permissions, very old
-      // browser). Nothing more to do, the mailto link can still work
-      // on its own.
     });
 
     var blurred = false;

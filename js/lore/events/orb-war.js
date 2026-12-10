@@ -1,8 +1,6 @@
 window.LORE_ENTRIES = window.LORE_ENTRIES || [];
 window.LORE_ENTRIES.push(
   // === EVENTS: The Orb War (split) ===
-
-  // Hub entry (replaces the long-form orb-war entry)
   {
     id: "orb-war",
     name: "The Orb War",

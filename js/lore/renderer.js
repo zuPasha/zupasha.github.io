@@ -1,15 +1,6 @@
 // ============================================================
 //  LORE RENDERER
 // ============================================================
-// Owns all lore page state and rendering: the timeline strip,
-// the sidebar (tabs, age filter, entry list), the content area
-// (Primer or an entry), and the mobile FAB overlay.
-//
-// window.LoreRenderer.init(entries) is called once by loader.js
-// after every manifest file has loaded.
-//
-// EXPUNGEMENT: Any text wrapped in ~~double tildes~~ is replaced
-// with [EXPUNGED] and is never shown to the user.
 
 window.LoreRenderer = (function () {
 
@@ -31,11 +22,6 @@ window.LoreRenderer = (function () {
     { id: 'bestiary',   label: 'Bestiary' }
   ];
 
-  // Place entries are organised spatially rather than by age. TIERS is
-  // the seven-rung ladder a place.tier value can occupy; place.parent
-  // holds the id of the entry one tier up (null only for the World
-  // entry). Children are never stored directly — they're computed on
-  // the fly with a filter pass, same as neighbours already are.
   var TIERS = [
     { id: 'world',      label: 'World' },
     { id: 'realm',      label: 'Realm' },
@@ -46,17 +32,6 @@ window.LoreRenderer = (function () {
     { id: 'landmark',   label: 'Landmark' }
   ];
 
-  // Bestiary entries aren't organised by age either — they're organised
-  // by what a creature fundamentally is (entry.type, pointing at one of
-  // the classification entries below) and, optionally, what's happened
-  // to it since (entry.conditions, a stacking array of zero or more of
-  // the ids below). Classification entries themselves are ordinary
-  // bestiary entries with isClassification: true and no type of their
-  // own — creatures point at them the same way a place points at its
-  // parent. The dropdown itself is populated from whichever
-  // classification entries actually exist in the loaded data, so a new
-  // classification just needs an entry with isClassification: true and
-  // everything else picks it up automatically.
   var BESTIARY_CONDITIONS = [
     { id: 'cursed',   label: 'Cursed' },
     { id: 'chimera',  label: 'Chimera' },
@@ -282,7 +257,6 @@ window.LoreRenderer = (function () {
     if (categoryLabelText) badgeText.push(categoryLabelText);
     badgesEl.textContent = badgeText.join('  ·  ');
 
-    // Expunge the short description in tooltips too
     shortEl.innerHTML = entry.short ? colorizeText(escapeHtml(expungeText(entry.short))) : '(No description)';
 
     var rect = link.getBoundingClientRect();
@@ -494,10 +468,6 @@ window.LoreRenderer = (function () {
   // ============================================================
   //  SIDEBAR — bestiary filters (classification / condition)
   // ============================================================
-  // Built the same way createSearch() builds its own markup: the base
-  // HTML page has no bestiary-specific filter controls, so they're
-  // created once here and just shown or hidden per tab, the same
-  // pattern the age filter already uses (see updateAgeFilterVisibility).
   function createBestiaryFilters() {
     var header = els.sidebar.querySelector('.lore-sidebar-header');
     if (!header) return;
@@ -558,9 +528,6 @@ window.LoreRenderer = (function () {
       .replace(/>/g, '&gt;');
   }
 
-  // Fixed palette of colors the lore data is allowed to request.
-  // Data files write {{key}}text{{/key}} instead of raw HTML, so the
-  // markup survives escapeHtml() and still can't inject arbitrary tags.
   var LORE_COLORS = {
     red: '#B64250',
     white: '#E7F0EF',
@@ -575,9 +542,6 @@ window.LoreRenderer = (function () {
 
   var COLOR_TAG_RE = /\{\{(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g;
 
-  // Turns {{color}}text{{/color}} into a real <span> once we're already
-  // working with HTML-safe (escaped) text. Unknown color keys just drop
-  // the markers and keep the text.
   function colorizeText(html) {
     if (!html) return html;
     return html.replace(COLOR_TAG_RE, function (match, key, inner) {
@@ -587,8 +551,6 @@ window.LoreRenderer = (function () {
     });
   }
 
-  // For plain-text contexts (tooltips, truncated snippets) that never
-  // render HTML: drop the color markers instead of converting them.
   function stripColorMarkup(text) {
     if (!text) return text;
     return text.replace(COLOR_TAG_RE, '$2');
@@ -625,11 +587,6 @@ window.LoreRenderer = (function () {
   function renderTimeline() {
       if (!els.timelineTrack) return;
 
-      // Places are organised spatially and the bestiary by classification,
-      // neither by age — the timeline doesn't map onto either, so it's
-      // hidden for both tabs rather than forced to represent a structure
-      // it can't show. A dedicated class keeps this independent of the
-      // manual minimise toggle's own is-collapsed state.
       var noTimeline = activeCategory === 'places' || activeCategory === 'bestiary';
       var timelineEl = els.timelineTrack.closest('.lore-timeline');
       if (timelineEl) {
@@ -773,9 +730,6 @@ window.LoreRenderer = (function () {
   // ============================================================
   //  BESTIARY — classification helpers
   // ============================================================
-  // Same shape as childEntries/renderContains above, but keyed off
-  // entry.type instead of entry.parent, and always alphabetical since
-  // the bestiary has no inherent order to preserve.
   function bestiaryChildEntries(id) {
     return entries
       .filter(function (e) { return e.category === 'bestiary' && e.type === id; })
@@ -783,12 +737,6 @@ window.LoreRenderer = (function () {
       .sort(function (a, b) { return (a.name || '').localeCompare(b.name || ''); });
   }
 
-  // Classification entries and the overview page (anything with no
-  // entry.type of its own) keep whatever order they were loaded in and
-  // sit at the top; actual creatures (anything with entry.type set,
-  // pointing at a classification) are alphabetised underneath them.
-  // Used both for the sidebar list and for Previous/Next so they stay
-  // in sync with each other.
   function sortBestiaryEntries(list) {
     var hubs = list.filter(function (e) { return !e.type; });
     var creatures = list.filter(function (e) { return !!e.type; })
@@ -810,8 +758,6 @@ window.LoreRenderer = (function () {
     return '<div class="lore-related lore-contains"><h4>Creatures</h4><div class="lore-related-grid">' + cards + '</div></div>';
   }
 
-  // Walks parent pointers up to the root, returning ancestors in
-  // World-to-immediate-parent order (the entry itself is not included).
   function ancestorChain(entry) {
     var chain = [];
     var current = entry;
@@ -878,9 +824,6 @@ window.LoreRenderer = (function () {
   // ============================================================
   //  SIDEBAR — bestiary filter options
   // ============================================================
-  // Classification options come straight from the data (any bestiary
-  // entry with isClassification: true), sorted alphabetically like
-  // everything else in this tab — no hardcoded list to keep in sync.
   function bestiaryClassifications() {
     return entries
       .filter(function (e) { return e.category === 'bestiary' && e.isClassification; })
@@ -918,9 +861,6 @@ window.LoreRenderer = (function () {
   function updateAgeFilterVisibility() {
     var ageFilterEl = els.ageSelect ? els.ageSelect.closest('.lore-age-filter') : null;
     if (ageFilterEl) {
-      // Places are organised spatially and the bestiary by classification
-      // rather than condition — the age dropdown has nothing to filter
-      // by in either tab, so it just doesn't show for them.
       ageFilterEl.style.display = (activeCategory === 'places' || activeCategory === 'bestiary') ? 'none' : '';
     }
 
@@ -929,9 +869,6 @@ window.LoreRenderer = (function () {
     if (els.conditionSelect) els.conditionSelect.closest('.lore-bestiary-filter').style.display = showBestiaryFilters ? '' : 'none';
   }
 
-  // Nested tree for the Places tab: indented by tier, built by walking
-  // parent pointers once at render time (no stored children array).
-  // Defaults fully expanded; each branch collapses independently.
   function renderPlacesTree() {
     var placeEntries = entries.filter(function (e) { return e.category === 'places'; });
     var roots = placeEntries.filter(function (e) {
@@ -1006,10 +943,6 @@ window.LoreRenderer = (function () {
       return activeAgeFilter === '' || e.age === activeAgeFilter;
     });
 
-    // Classification entries and the overview page stay in their file
-    // order at the top of the list — only the creatures underneath them
-    // (anything with a type pointing at a classification) are sorted
-    // alphabetically.
     if (activeCategory === 'bestiary') {
       filtered = sortBestiaryEntries(filtered);
     }
@@ -1124,7 +1057,6 @@ window.LoreRenderer = (function () {
   els.content.innerHTML = html;
   setupTooltips();
 
-  // Wire up any crosslinks in the primer
   els.content.querySelectorAll('.lore-crosslink').forEach(function (link) {
     link.addEventListener('click', function (evt) {
       evt.preventDefault();
@@ -1251,8 +1183,6 @@ window.LoreRenderer = (function () {
     return '<div class="lore-related"><h4>' + escapeHtml(title || 'Related Entries') + '</h4><div class="lore-related-grid">' + cards + '</div></div>';
   }
 
-  // Breadcrumb above a place entry's title: World › Realm › ... › Nation.
-  // The entry's own name is the trailing, unlinked segment.
   function renderBreadcrumb(entry) {
     if (entry.category !== 'places' || !entry.tier) return '';
     var chain = ancestorChain(entry);
@@ -1264,9 +1194,6 @@ window.LoreRenderer = (function () {
     return '<nav class="lore-breadcrumb" aria-label="Location breadcrumb">' + segments.join('<span class="lore-breadcrumb-sep">&rsaquo;</span>') + '</nav>';
   }
 
-  // "Contains" block below a place entry's prose — fed by children
-  // (parent pointers), the spatial counterpart to renderRelated's use
-  // of the related array for lore-relevant, non-structural links.
   function renderContains(entry) {
     var kids = childEntries(entry.id);
     if (!kids.length) return '';

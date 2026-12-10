@@ -1,13 +1,6 @@
 window.LORE_ENTRIES = window.LORE_ENTRIES || [];
 
 // === BESTIARY: CREATURES ===
-// Entries drawn from the prologue enemy roster, one per species rather
-// than per encounter - duo/trio/queen groupings are a battle mechanic,
-// not a distinct creature, so their material has been folded into the
-// base entry instead of written up separately. Each sets entry.type to
-// the id of its classification entry and, where relevant,
-// entry.conditions. Order here doesn't matter; the bestiary is always
-// sorted alphabetically by the renderer, classifications first.
 
 window.LORE_ENTRIES.push(
 

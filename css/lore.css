@@ -995,7 +995,7 @@
    EXPUNGED CONTENT
    ============================================================ */
 
-/* Base expunged styling – hidden mode */
+/* Base expunged styling. Hidden mode */
 .lore-expunged {
   background: var(--expunged-bg, #2a1a1a);
   color: var(--expunged-text, #cc6666);
@@ -1009,7 +1009,7 @@
   text-decoration-color: var(--expunged-strike, #993333);
 }
 
-/* Visible mode – shows the actual text with a subtle indication */
+/* Visible mode. Shows the actual text with a subtle indication */
 .lore-expunged.is-visible {
   background: var(--expunged-visible-bg, #1a2a1a);
   color: var(--expunged-visible-text, #66cc66);
@@ -1039,7 +1039,7 @@
   color: var(--text, #eee);
 }
 /* ============================================================
-   PLACES — spatial hierarchy (tier/parent)
+   PLACES: spatial hierarchy (tier/parent)
    Breadcrumb, Contains block, tier badge, and the sidebar tree
    that replaces the flat age-grouped list on the Places tab.
    ============================================================ */
