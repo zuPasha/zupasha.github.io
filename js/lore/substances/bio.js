@@ -20,6 +20,22 @@ Sacred Air does not wilt easily. Even when dried, its petals retain their distin
     related: ["eirimegami", "tenseikoku"]
   },
 
+  // Omori Death Flower
+  {
+    id: "omori-flower",
+    name: "Omori Flower",
+    aliases: ["Omori", "Death Flower", "Death Flowers"],
+    category: "substances",
+    age: "age-of-decay",
+    short: "The Omori Flower is a small pink and violet bloom left where a person's body dissolves without that person dying. A new body forms elsewhere, and the flower is the only lasting trace of the death.",
+    full: `Death Gardening teaches that death feeds growth, and Blossoming Death gives a willing body to a prepared garden. The Omori Flower is the unchosen counterpart, a blossoming with no gardener, no ritual, and a garden of a single bloom. It appears only when an Echo the Loop cannot yet spare is struck down. The body dissolves into petals, the Vanta it shed gathers in them, and the person returns in a new body made elsewhere, from the last moment the world kept a record of them. The folk name for such bodies is flesh doll, after the dolls of necromancy, though they need no corpse and no gardener. Scholars argue over whether the returned remain the same person, while most people give the matter no thought.
+    
+At death, Tomenos takes memory as fare. An Echo that is not yet fated to die never reaches the Veins, so the fare is paid on the spot, and the world forgets the death with it. The returned believe nothing happened, and those around them agree. Tsukuyomi are the exception, since their Resonance lets them perceive what the world has edited out, and they remember every time.
+
+The flower holds the shed Vanta as VP, which merchants and Diviners value, and it fades as the memory fades, lasting longest in the hands of someone who remembers. Pixpsy, whose consciousness already spans recurring moments, leave them more often than anyone. Death by Frallation leaves none.`,
+    related: ["death-gardening", "deadwood", "pixpsy", "vanta-points", "wishbottle", "tsukuyomi"]
+  },
+
   // Vanta as Substance
   {
     id: "vanta-substance",
